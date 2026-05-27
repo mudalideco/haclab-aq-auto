@@ -1,26 +1,100 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* A-Q Auto - Modern Diagnostic Specialist Palette */
+  --background: #0a0f1a;
+  --foreground: #f0f4f8;
+  --primary: #06B6D4;
+  --primary-dark: #0891B2;
+  --primary-light: #67E8F9;
+  --secondary: #111827;
+  --muted: #1f2937;
+  --muted-foreground: #9ca3af;
+  --accent: #06B6D4;
+  --accent-foreground: #0a0f1a;
+  --surface: #141e2e;
+  --surface-2: #1a2540;
+  --border: #1e3a5f;
+  --card: #111827;
+  --card-foreground: #f0f4f8;
+  --highlight: #06B6D4;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --destructive: #ef4444;
+
+  /* Typography scale */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+
+  /* Spacing */
+  --radius: 0.5rem;
+  --radius-lg: 1rem;
+  --section-padding: 5rem 0;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Selection */
+::selection {
+  background: var(--primary);
+  color: var(--background);
+}
+
+/* Utility classes */
+.section-padding {
+  padding: var(--section-padding);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.teal-glow {
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+}
+
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(6, 182, 212, 0.15);
 }
